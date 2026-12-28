@@ -7,6 +7,38 @@
   
   
   
+   
+      {
+      "version": "1.0.5b5",
+      "build": "14",
+      "date": "2026-12-28",
+      "channel": "beta",
+      "title": "测试版",
+      "file": "MokeShuchong-1.0.5b5.ipa",
+      "size": "5.59 MB",
+      "minIOS": "15.0",
+      "sha256": "b91964425b3694006f4a097c73398f55b3c2875888ebb9ee5fb97db319883e83",
+      "changelog": [
+        "本来想着兼容漫画的，但是现在貌似出bug导致只能用id签才能打开了，用容器安装直接闪退，不知道是我容器的问题还是什么问题，准备废弃这个系列回退b3版本了，或许会单独做一个漫画的APP"
+      ]
+    },
+    
+     
+      {
+      "version": "1.0.5b2",
+      "build": "14",
+      "date": "2026-12-28",
+      "channel": "beta",
+      "title": "测试版",
+      "file": "MokeShuchong-1.0.5b2.ipa",
+      "size": "5.55 MB",
+      "minIOS": "15.0",
+      "sha256": "96bb76b14c76e807c168b9250cf9309d743301777de43ac140f41f4f9a748f55",
+      "changelog": [
+        "b1的升级版，另外增加了历史记录"
+      ]
+    },
+  
   
   
       {
@@ -20,7 +52,7 @@
       "minIOS": "15.0",
       "sha256": "80faf4e3dc47880d3c80b9b2ec98bdcdfbb61ea71560cd17e925d74c35aca374",
       "changelog": [
-        "修复bug若干，标记区域精准度升级，增加ua伪装等功能若干"
+        "修复bug若干，标记区域精准度升级，增加ua伪装等功能若干，ua没选对会导致网络很卡顿甚至网页打不开哦"
       ]
     },
   
