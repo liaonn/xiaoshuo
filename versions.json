@@ -8,6 +8,22 @@
   
   
   
+  
+      {
+      "version": "1.0.5b1",
+      "build": "14",
+      "date": "2026-12-28",
+      "channel": "beta",
+      "title": "测试版",
+      "file": "MokeShuchong-1.0.5b1.ipa",
+      "size": "5.52 MB",
+      "minIOS": "15.0",
+      "sha256": "80faf4e3dc47880d3c80b9b2ec98bdcdfbb61ea71560cd17e925d74c35aca374",
+      "changelog": [
+        "修复bug若干，标记区域精准度升级，增加ua伪装等功能若干"
+      ]
+    },
+  
       {
       "version": "1.0.4",
       "build": "13",
