@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyApp — iOS 纯静态版本发布页</title>
+  <title>墨客书虫 — 版本发布</title>
   <style>
     :root {
       --bg: #f5f6f8;
@@ -842,7 +842,17 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <div style="flex:1;"></div>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+        </div>
+        <span class="brand-name" id="headerAppName">墨客书虫</span>
+        <span class="brand-badge" id="headerLatestBadge">v1.2.0</span>
+      </div>
 
       <div class="topbar-actions">
         <button class="btn btn-icon" id="themeToggleBtn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
@@ -904,10 +914,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="container">
-    <span id="footerRepoHint">文件目录：files/</span>
-  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -915,7 +921,7 @@
 
     const FALLBACK_DATA = {
       app: {
-        name: "MyApp",
+        name: "墨客书虫",
         subtitle: "iOS 静态版本发布页",
         description: "使用 GitHub 仓库直接托管源码与 IPA 安装包，新增版本只需把文件放入 files 文件夹并更新 versions.json。",
         bundleId: "com.example.myapp",
@@ -1065,13 +1071,14 @@
 
     function renderAppMeta() {
       const app = state.data.app || {};
-      document.title = (app.name || "App") + " — 版本发布";
-      const footerHint = document.getElementById("footerRepoHint");
-      if (footerHint) {
-        const rawDir = app.filesDir || "files/";
-        const displayDir = rawDir.includes("/files/") ? "files/" : rawDir;
-        footerHint.textContent = "文件目录：" + displayDir;
-      }
+      const versions = state.data.versions || [];
+      const latest = versions[0];
+      const appName = app.name || "墨客书虫";
+      document.title = appName + " — 版本发布";
+      const nameEl = document.getElementById("headerAppName");
+      if (nameEl) nameEl.textContent = appName;
+      const badgeEl = document.getElementById("headerLatestBadge");
+      if (badgeEl) badgeEl.textContent = latest ? "v" + latest.version : "暂无版本";
     }
 
     function renderLatest() {}
