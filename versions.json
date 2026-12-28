@@ -1,60 +1,70 @@
 {
-  "app": {
+   "app": {
     "name": "墨客书虫",
-    "subtitle": "iOS 静态版本发布页",
-    "description": "使用 Cloudflare Workers 展示网页，源码与安装包托管在 GitHub 仓库。新增版本只需把文件放入 files 文件夹并更新 versions.json。",
-    "bundleId": "com.example.myapp",
-    "platform": "iOS 15.0+",
-    "githubUrl": "https://github.com/liaonn/xiaoshuo",
     "filesDir": "https://raw.githubusercontent.com/liaonn/xiaoshuo/main/files/"
   },
   "versions": [
-    {
-      "version": "1.2.0",
-      "build": "120",
+  
+  
+  
+  
+  
+  
+      {
+      "version": "1.0.3",
+      "build": "125",
       "date": "2026-12-28",
       "channel": "stable",
-      "title": "新增深色模式与下载稳定性优化",
-      "file": "MyApp-v1.2.0.ipa",
-      "size": "18.4 MB",
+      "title": "正式版",
+      "file": "MokeShuchong-1.0.2.ipa",
+      "size": "5.42 MB",
       "minIOS": "15.0",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "87cd514ffdc8b23a1e3f0325e38584af7bd525c436a975d453ece760ae4ee3d9",
       "changelog": [
-        "新增自适应深色模式，优化弱光环境阅读体验",
-        "修复部分设备上冷启动偶发闪退的问题",
-        "优化网络请求超时与重试机制，下载更稳定"
+        "增加主题功能和修改了一些ui"
       ]
     },
+  
     {
-      "version": "1.1.0-beta.1",
-      "build": "110",
-      "date": "2026-12-15",
+      "version": "1.0.2测试版",
+      "build": "120",
+      "date": "2026-12-27",
       "channel": "beta",
-      "title": "测试版：全新本地缓存与界面改版",
-      "file": "MyApp-v1.1.0-beta.1.ipa",
-      "size": "17.9 MB",
+      "title": "测试版居然在正式版后面也是离谱了",
+      "file": "MokeShuchong-1.0.2测试版.ipa",
+      "size": "4.32 MB",
       "minIOS": "15.0",
-      "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+      "sha256": "ad322fd87cfa3a2fa2517f76fc366be88e4e3c4896bf8e20e656878bbb772a27",
       "changelog": [
-        "重构列表页面布局，提升滚动流畅度",
-        "新增本地缓存清理入口",
-        "已知问题：iPad 横屏下弹窗边距待微调"
+        "最后一个1.0.2版本，不知道改了什么，编译了就顺便发出来吧"
       ]
     },
     {
-      "version": "1.0.0",
+      "version": "1.0.2",
+      "build": "110",
+      "date": "2026-12-27",
+      "channel": "stable",
+      "title": "正式版",
+      "file": "MokeShuchong-1.0.2.ipa",
+      "size": "4.32 MB",
+      "minIOS": "15.0",
+      "sha256": "b6d0ac72df3bd9dac68b99ccc0dbb4daa23bcb949aa324b0cb034fd74847f045",
+      "changelog": [
+        "增加了一些功能，修改了一些布局"
+      ]
+    },
+    {
+      "version": "1.0.1",
       "build": "100",
-      "date": "2026-11-28",
+      "date": "2026-11-27",
       "channel": "stable",
       "title": "首个正式版本发布",
-      "file": "MyApp-v1.0.0.ipa",
-      "size": "16.2 MB",
+      "file": "MokeShuchong1.0.1.ipa",
+      "size": "4.24 MB",
       "minIOS": "15.0",
-      "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+      "sha256": "无",
       "changelog": [
-        "完成核心功能开发与基础界面适配",
-        "支持 TrollStore / 自签工具直接安装",
-        "提供 SHA256 校验值用于验证安装包完整性"
+        "更新：手动添加一次标记，下次同网站可以一键进入阅读"
       ]
     }
   ]
