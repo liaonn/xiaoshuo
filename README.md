@@ -1,6 +1,8 @@
-# 纯静态 IPA 版本发布页（GitHub Pages）
+# 纯静态 IPA 版本发布页（Cloudflare Workers + GitHub）
 
-这是一个零构建、纯静态的版本发布与下载页面，适合直接托管在 **GitHub** 仓库中，并用 **GitHub Pages** 部署访问。
+网页通过 **Cloudflare Workers** 展示，源码和安装包放在 **GitHub** 仓库（`liaonn/xiaoshuo`）的 `files/` 目录下。
+
+已内置 `.assetsignore` 排除 `files/`，因此 Cloudflare 部署时**只上传网页和 `versions.json`**，不会把安装包上传到 Cloudflare，**不受 25 MiB 单文件限制**。
 
 ## 目录结构
 
@@ -8,48 +10,26 @@
 .
 ├── index.html      # 纯静态网页（无外部框架/CDN依赖）
 ├── versions.json   # 应用信息与全部版本记录（更新时改这里）
+├── wrangler.jsonc  # Cloudflare Workers 部署配置
+├── .assetsignore   # 排除 files/，避免上传安装包到 Cloudflare
 ├── files/          # 存放 .ipa 或其他发布包文件
 └── README.md       # 使用说明
 ```
 
-## 快速部署到 GitHub Pages
+## 部署到 Cloudflare Workers
 
-1. 在 GitHub 新建一个仓库（例如 `my-ipa-hub`），将本目录全部文件推送到 `main` 分支。
-2. 进入仓库 **Settings → Pages**。
-3. **Source** 选择 **Deploy from a branch**，分支选 `main`，目录选 `/ (root)`，点击 **Save**。
-4. 等待 1~2 分钟，访问 `https://<你的用户名>.github.io/<仓库名>/` 即可看到页面。
+1. 将解压后的**全部文件**（注意包含隐藏文件 `.assetsignore`）上传到 GitHub 仓库 `liaonn/xiaoshuo` 根目录（**仓库需设为 Public 公开**，`raw.githubusercontent.com` 直链才能免登录下载）。
+2. 在 Cloudflare Workers 部署界面直接保持默认设置即可：
+   - **构建命令**：留空
+   - **部署命令**：`npx wrangler deploy`
+   - **预览命令**：`npx wrangler preview`
+3. 点击 **部署**。
 
-## 后续如何发布新版本
+## 后续如何更新版本
 
-只需两步：
+1. 把新安装包（例如 `MyApp-v1.3.0.ipa`）放进 GitHub 仓库的 `files/` 文件夹。
+2. 打开网页右上角 **「版本配置生成器」**，拖入本地安装包自动算出大小和 SHA256，复制 JSON 插入 `versions.json` 的 `"versions"` 数组最前面（或直接下载覆盖 `versions.json`）。
+3. 提交推送后 Cloudflare 会自动重新部署网页，下载链接会自动指向：
+   `https://raw.githubusercontent.com/liaonn/xiaoshuo/main/files/<文件名>`
 
-1. **上传文件**：把新安装包（例如 `MyApp-v1.3.0.ipa`）放进 `files/` 文件夹。
-2. **新增版本描述**：打开 `versions.json`，在 `"versions"` 数组**最前面**插入新版本对象：
-
-```json
-{
-  "version": "1.3.0",
-  "build": "130",
-  "date": "2027-01-10",
-  "channel": "stable",
-  "title": "简要标题",
-  "file": "MyApp-v1.3.0.ipa",
-  "size": "19.1 MB",
-  "minIOS": "15.0",
-  "sha256": "填写文件的 SHA256 值",
-  "changelog": [
-    "更新内容 1",
-    "更新内容 2"
-  ]
-}
-```
-
-> 小技巧：打开网页右上角的 **「版本配置生成器」**，可以直接在浏览器里拖入本地 `.ipa` 文件，自动计算文件名、文件大小和 SHA256，生成后一键复制或下载新的 `versions.json`！
-
-如果你要把某个文件改放在 GitHub Releases 或外部对象存储，只需把 `"file"` 字段直接写成完整的 `https://...` 下载链接，网页会自动识别。
-
-## 关于 GitHub 文件大小限制
-
-- GitHub 普通仓库对单文件大小有 **50 MB 警告 / 100 MB 硬上限**。
-- 如果你的 `.ipa` **大于 100 MB**，无法直接 commit 到 `files/` 目录，建议把大包上传到 **GitHub Releases**（单文件最高 2 GB，免费无流量扣费），再把下载链接填到 `versions.json` 的 `"file"` 字段中。
-- 请勿在 GitHub 托管侵犯版权或未经授权的商业 `.ipa` 安装包，以免触发风控导致仓库或账号受限。
+> 注意：如果仓库默认分支不是 `main`（例如是 `master`），把 `versions.json` 中 `filesDir` 里的 `main` 改为对应分支名即可。如果某个 `.ipa` 超过 GitHub 普通仓库 **100 MB** 上限，可改传至 GitHub Releases 并在 `file` 字段填完整 `https://` 链接。

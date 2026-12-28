@@ -2,11 +2,11 @@
   "app": {
     "name": "MyApp",
     "subtitle": "iOS 静态版本发布页",
-    "description": "使用 GitHub 仓库直接托管源码与 IPA 安装包，新增版本只需把文件放入 files 文件夹并更新 versions.json。",
+    "description": "使用 Cloudflare Workers 展示网页，源码与安装包托管在 GitHub 仓库。新增版本只需把文件放入 files 文件夹并更新 versions.json。",
     "bundleId": "com.example.myapp",
     "platform": "iOS 15.0+",
-    "githubUrl": "https://github.com/your-username/your-repo",
-    "filesDir": "files/"
+    "githubUrl": "https://github.com/liaonn/xiaoshuo",
+    "filesDir": "https://raw.githubusercontent.com/liaonn/xiaoshuo/main/files/"
   },
   "versions": [
     {
