@@ -971,6 +971,7 @@
         </label>
         <select class="mirror-select" id="mirrorSelect">
           <option value="" selected>关闭加速（默认直连）</option>
+          <option value="__self__">本站加速（Cloudflare）</option>
           <option value="https://gh-proxy.com/">gh-proxy.com</option>
           <option value="https://ghfast.top/">ghfast.top</option>
         </select>
@@ -1136,6 +1137,15 @@
       const raw = String(url || "").trim();
       const mirror = state.mirror || "";
       if (!mirror) return raw;
+      if (mirror === "__self__") {
+        const m = raw.match(/\/files\/([^?#]+)/i);
+        if (m && m[1]) {
+          let name = m[1];
+          try { name = decodeURIComponent(name); } catch (e) {}
+          return "/dl/" + encodeURIComponent(name);
+        }
+        return raw;
+      }
       if (/^https?:\/\/(github\.com|raw\.githubusercontent\.com)\//i.test(raw)) {
         return mirror + raw;
       }
@@ -1378,7 +1388,10 @@
 
     function updateMirrorStatus() {
       if (!mirrorStatus) return;
-      if (state.mirror) {
+      if (state.mirror === "__self__") {
+        mirrorStatus.textContent = "已开启加速：本站线路";
+        mirrorStatus.classList.add("active");
+      } else if (state.mirror) {
         const label = state.mirror.replace(/^https?:\/\//, "").replace(/\/$/, "");
         mirrorStatus.textContent = "已开启加速：" + label;
         mirrorStatus.classList.add("active");
@@ -1395,7 +1408,9 @@
         state.mirror = e.target.value;
         updateMirrorStatus();
         renderList();
-        if (state.mirror) {
+        if (state.mirror === "__self__") {
+          showToast("已切换下载线路：本站加速（Cloudflare）");
+        } else if (state.mirror) {
           const label = state.mirror.replace(/^https?:\/\//, "").replace(/\/$/, "");
           showToast("已切换下载线路：" + label);
         } else {

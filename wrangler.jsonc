@@ -1,7 +1,9 @@
 {
   "name": "xiaoshuo",
+  "main": "worker.js",
   "compatibility_date": "2026-12-28",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
   }
 }
