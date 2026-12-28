@@ -204,7 +204,7 @@
 
     /* Main layout */
     main {
-      padding: 22px 0 52px;
+      padding: 22px 0 28px;
       display: flex;
       flex-direction: column;
       gap: 28px;
@@ -848,6 +848,33 @@
       background: var(--surface-muted);
     }
 
+    /* Footer Feedback Link */
+    .feedback-footer {
+      padding: 0 20px 44px;
+      text-align: center;
+    }
+
+    .feedback-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .feedback-link:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -995,6 +1022,15 @@
       </div>
     </section>
   </main>
+
+  <footer class="feedback-footer">
+    <a class="feedback-link" href="https://github.com/liaonn/xiaoshuo/issues" target="_blank" rel="noopener noreferrer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      问题反馈
+    </a>
+  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>

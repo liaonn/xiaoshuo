@@ -9,7 +9,7 @@
   
       {
       "version": "1.0.4b8",
-      "build": "12",
+      "build": "140",
       "date": "2026-12-28",
       "channel": "beta",
       "title": "测试版",
@@ -25,11 +25,11 @@
   
       {
       "version": "1.0.3",
-      "build": "10",
+      "build": "130",
       "date": "2026-12-28",
       "channel": "stable",
       "title": "正式版",
-      "file": "MokeShuchong-1.0.2.ipa",
+      "file": "MokeShuchong-1.0.3.ipa",
       "size": "5.42 MB",
       "minIOS": "15.0",
       "sha256": "87cd514ffdc8b23a1e3f0325e38584af7bd525c436a975d453ece760ae4ee3d9",
@@ -40,7 +40,7 @@
   
     {
       "version": "1.0.2测试版",
-      "build": "9",
+      "build": "120",
       "date": "2026-12-27",
       "channel": "beta",
       "title": "测试版居然在正式版后面也是离谱了",
@@ -54,7 +54,7 @@
     },
     {
       "version": "1.0.2",
-      "build": "8",
+      "build": "110",
       "date": "2026-12-27",
       "channel": "stable",
       "title": "正式版",
@@ -68,7 +68,7 @@
     },
     {
       "version": "1.0.1",
-      "build": "7",
+      "build": "100",
       "date": "2026-11-27",
       "channel": "stable",
       "title": "首个正式版本发布",
