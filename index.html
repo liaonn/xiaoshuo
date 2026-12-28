@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyApp — iOS 纯静态版本发布页</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-muted: #f0f2f5;
+      --border: #e3e6eb;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --stable-bg: #ecfdf5;
+      --stable-text: #047857;
+      --stable-border: #a7f3d0;
+      --beta-bg: #fff7ed;
+      --beta-text: #c2410c;
+      --beta-border: #fed7aa;
+      --warn-bg: #fefce8;
+      --warn-border: #fde68a;
+      --warn-text: #854d0e;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-muted: #1b2435;
+      --border: #253046;
+      --text: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-text: #93c5fd;
+      --stable-bg: rgba(16, 185, 129, 0.14);
+      --stable-text: #6ee7b7;
+      --stable-border: rgba(16, 185, 129, 0.35);
+      --beta-bg: rgba(249, 115, 22, 0.14);
+      --beta-text: #fdba74;
+      --beta-border: rgba(249, 115, 22, 0.35);
+      --warn-bg: rgba(234, 179, 8, 0.12);
+      --warn-border: rgba(234, 179, 8, 0.35);
+      --warn-text: #fde047;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 62px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-muted);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-icon {
+      padding: 8px;
+      width: 36px;
+      height: 36px;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    /* Main layout */
+    main {
+      padding: 28px 0 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .app-meta {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .app-icon-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .app-subtitle {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .pill-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+    }
+
+    .latest-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .latest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .version-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .version-num {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .tag-stable {
+      background: var(--stable-bg);
+      color: var(--stable-text);
+      border-color: var(--stable-border);
+    }
+
+    .tag-beta {
+      background: var(--beta-bg);
+      color: var(--beta-text);
+      border-color: var(--beta-border);
+    }
+
+    .tag-latest {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    .latest-info {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .latest-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .latest-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .latest-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .changelog-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .changelog-list li {
+      margin: 3px 0;
+    }
+
+    .hash-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hash-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-muted);
+      word-break: break-all;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .hash-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-right: 6px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      padding: 7px 12px 7px 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      width: 210px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Version List */
+    .version-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .version-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .vc-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .vc-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Info Tabs Card */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tabs-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      padding: 6px 8px 0;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--accent-text);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 20px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .step-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .step-box h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .step-box p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .callout-warn {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12.5px;
+    }
+
+    code.inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-muted);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .dropzone small {
+      color: var(--text-muted);
+      font-size: 11.5px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field input, .field select, .field textarea {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .json-preview {
+      margin: 0;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 200px;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .show-xs {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .show-xs {
+        display: inline;
+      }
+      .hero-card {
+        padding: 18px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .toolbar {
+        width: 100%;
+      }
+      .search-wrap {
+        flex: 1;
+      }
+      .hide-xs {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+        </div>
+        <span class="brand-name" id="headerAppName">MyApp</span>
+        <span class="brand-badge" id="headerLatestBadge">v1.2.0</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="openGeneratorBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span class="hide-xs">版本配置生成器</span>
+          <span class="show-xs">新增版本</span>
+        </button>
+        <button class="btn btn-icon" id="themeToggleBtn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Latest Release -->
+    <section class="hero-card" aria-label="应用信息与最新版本">
+      <div class="hero-header">
+        <div class="app-meta">
+          <div class="app-icon-lg" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </div>
+          <div>
+            <h1 class="app-title" id="appName">MyApp</h1>
+            <p class="app-subtitle" id="appDescription">使用 GitHub 仓库直接托管源码与 IPA 安装包，新增版本只需把文件放入 files 文件夹并更新 versions.json。</p>
+            <div class="meta-pills">
+              <span class="pill pill-mono" id="appBundleId">com.example.myapp</span>
+              <span class="pill" id="appPlatform">iOS 15.0+</span>
+              <span class="pill" id="appFilesDir">目录: files/</span>
+              <span class="pill" id="appVersionCount">共 3 个版本</span>
+            </div>
+          </div>
+        </div>
+        <a class="btn btn-sm" id="githubRepoLink" href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .3.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          GitHub 仓库
+        </a>
+      </div>
+
+      <div class="latest-box" id="latestReleaseContainer"></div>
+    </section>
+
+    <!-- Release History -->
+    <section aria-label="历史版本列表">
+      <div class="section-head" style="margin-bottom: 14px;">
+        <h2 class="section-title">全部版本</h2>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input class="search-input" id="searchInput" type="search" placeholder="搜索版本号或更新说明..." />
+          </div>
+          <div class="filter-group" role="tablist" aria-label="版本通道筛选">
+            <button class="filter-btn active" type="button" data-filter="all">全部</button>
+            <button class="filter-btn" type="button" data-filter="stable">正式版</button>
+            <button class="filter-btn" type="button" data-filter="beta">测试版</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="version-list" id="versionList"></div>
+    </section>
+
+    <!-- Guide Tabs -->
+    <section class="info-card" aria-label="安装与更新说明">
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="update">如何新增版本</button>
+        <button class="tab-btn" type="button" data-tab="install">iOS 安装与校验说明</button>
+      </div>
+      <div class="tab-panel active" id="tab-update">
+        <div class="steps-grid">
+          <div class="step-box">
+            <h4>1. 把文件放进 files/</h4>
+            <p>将新版本安装包（例如 <code class="inline">MyApp-v1.3.0.ipa</code>）直接放到仓库源码的 <code class="inline">files/</code> 文件夹并提交。</p>
+          </div>
+          <div class="step-box">
+            <h4>2. 更新 versions.json</h4>
+            <p>点击右上角 <strong>「版本配置生成器」</strong>，拖入本地 <code class="inline">.ipa</code> 自动计算大小与 SHA256，复制 JSON 插入 <code class="inline">versions.json</code> 数组顶部即可。</p>
+          </div>
+          <div class="step-box">
+            <h4>3. 等待 GitHub Pages 刷新</h4>
+            <p>推送到 <code class="inline">main</code> 分支后约 1~2 分钟生效。页面会自动读取最新 <code class="inline">versions.json</code> 并将第一条设为最新版本。</p>
+          </div>
+        </div>
+        <div class="callout-warn">
+          <strong>提示：</strong>GitHub 普通仓库单文件超过 <strong>50 MB</strong> 会提示警告，超过 <strong>100 MB</strong> 会拒绝推送。大包可上传到 GitHub Releases（单文件最高 2 GB），然后直接把完整 <code class="inline">https://</code> 链接填进 <code class="inline">file</code> 字段。
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-install">
+        <div class="steps-grid">
+          <div class="step-box">
+            <h4>TrollStore / 巨魔商店</h4>
+            <p>下载 <code class="inline">.ipa</code> 后在「文件」App 中共享给 TrollStore 安装；覆盖更新需保持 Bundle ID 一致。</p>
+          </div>
+          <div class="step-box">
+            <h4>自签工具安装</h4>
+            <p>可使用 AltStore、Sideloadly 等工具配合个人或企业证书导入安装包，首次覆盖安装前建议先校验 SHA256。</p>
+          </div>
+          <div class="step-box">
+            <h4>SHA256 完整性校验</h4>
+            <p>点击版本卡片中的「复制」即可获取校验值；在终端运行 <code class="inline">shasum -a 256 文件名.ipa</code> 比对结果是否一致。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    纯静态托管于 GitHub Pages · 零构建零外部依赖 · <span id="footerRepoHint">文件目录：files/</span>
+  </footer>
+
+  <!-- Version Config Generator Modal -->
+  <div class="modal-backdrop" id="generatorModal" role="dialog" aria-modal="true" aria-labelledby="generatorModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="generatorModalTitle">版本配置生成器（更新 versions.json）</h3>
+        <button class="btn btn-icon btn-sm" id="closeGeneratorBtn" type="button" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dropzone" id="fileDropzone">
+          <input type="file" id="ipaFileInput" accept=".ipa,.zip,.apk,.dmg" style="display:none;" />
+          <p><strong>点击或拖入本地安装包（.ipa）</strong></p>
+          <small id="hashStatusText">自动读取文件名、准确大小并在浏览器本地计算 SHA-256（不会上传文件）</small>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="fVersion">版本号 *</label>
+            <input id="fVersion" type="text" placeholder="例如 1.3.0" />
+          </div>
+          <div class="field">
+            <label for="fBuild">Build 号</label>
+            <input id="fBuild" type="text" placeholder="例如 130" />
+          </div>
+          <div class="field">
+            <label for="fDate">发布日期</label>
+            <input id="fDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="fChannel">发布通道</label>
+            <select id="fChannel">
+              <option value="stable">正式版 (stable)</option>
+              <option value="beta">测试版 (beta)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="fTitle">版本简要标题 *</label>
+            <input id="fTitle" type="text" placeholder="例如 优化稳定性并修复若干问题" />
+          </div>
+          <div class="field">
+            <label for="fFile">文件名或完整 https:// 链接 *</label>
+            <input id="fFile" type="text" placeholder="例如 MyApp-v1.3.0.ipa" />
+          </div>
+          <div class="field">
+            <label for="fSize">文件大小</label>
+            <input id="fSize" type="text" placeholder="例如 19.2 MB" />
+          </div>
+          <div class="field">
+            <label for="fMinIOS">最低系统要求</label>
+            <input id="fMinIOS" type="text" value="15.0" placeholder="例如 15.0" />
+          </div>
+          <div class="field">
+            <label for="fSha256">SHA-256 校验值</label>
+            <input id="fSha256" type="text" placeholder="拖入文件自动计算，或手动粘贴" />
+          </div>
+          <div class="field full">
+            <label for="fChangelog">更新说明（每行一条）</label>
+            <textarea id="fChangelog" rows="3" placeholder="新增功能 A&#10;修复问题 B&#10;优化启动速度"></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>生成的 JSON 片段（插入 versions.json 的 versions 数组顶部）</label>
+          <pre class="json-preview" id="jsonPreview"></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sm" id="addToPreviewBtn" type="button">添加到当前页预览</button>
+        <button class="btn btn-sm" id="copyJsonBtn" type="button">复制 JSON 片段</button>
+        <button class="btn btn-primary btn-sm" id="downloadManifestBtn" type="button">下载完整 versions.json</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PREVIEW_MODE = false;
+
+    const FALLBACK_DATA = {
+      app: {
+        name: "MyApp",
+        subtitle: "iOS 静态版本发布页",
+        description: "使用 GitHub 仓库直接托管源码与 IPA 安装包，新增版本只需把文件放入 files 文件夹并更新 versions.json。",
+        bundleId: "com.example.myapp",
+        platform: "iOS 15.0+",
+        githubUrl: "https://github.com/your-username/your-repo",
+        filesDir: "files/"
+      },
+      versions: [
+        {
+          version: "1.2.0",
+          build: "120",
+          date: "2026-12-28",
+          channel: "stable",
+          title: "新增深色模式与下载稳定性优化",
+          file: "MyApp-v1.2.0.ipa",
+          size: "18.4 MB",
+          minIOS: "15.0",
+          sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          changelog: [
+            "新增自适应深色模式，优化弱光环境阅读体验",
+            "修复部分设备上冷启动偶发闪退的问题",
+            "优化网络请求超时与重试机制，下载更稳定"
+          ]
+        },
+        {
+          version: "1.1.0-beta.1",
+          build: "110",
+          date: "2026-12-15",
+          channel: "beta",
+          title: "测试版：全新本地缓存与界面改版",
+          file: "MyApp-v1.1.0-beta.1.ipa",
+          size: "17.9 MB",
+          minIOS: "15.0",
+          sha256: "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+          changelog: [
+            "重构列表页面布局，提升滚动流畅度",
+            "新增本地缓存清理入口",
+            "已知问题：iPad 横屏下弹窗边距待微调"
+          ]
+        },
+        {
+          version: "1.0.0",
+          build: "100",
+          date: "2026-11-28",
+          channel: "stable",
+          title: "首个正式版本发布",
+          file: "MyApp-v1.0.0.ipa",
+          size: "16.2 MB",
+          minIOS: "15.0",
+          sha256: "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+          changelog: [
+            "完成核心功能开发与基础界面适配",
+            "支持 TrollStore / 自签工具直接安装",
+            "提供 SHA256 校验值用于验证安装包完整性"
+          ]
+        }
+      ]
+    };
+
+    let state = {
+      data: JSON.parse(JSON.stringify(FALLBACK_DATA)),
+      filter: "all",
+      query: ""
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function resolveFilePath(file) {
+      const f = String(file || "").trim();
+      if (/^https?:\/\//i.test(f)) return f;
+      const dir = (state.data.app && state.data.app.filesDir) ? state.data.app.filesDir : "files/";
+      const normDir = dir.endsWith("/") ? dir : dir + "/";
+      return normDir + f.replace(/^\/+/, "");
+    }
+
+    function resolveAbsoluteUrl(file) {
+      const rel = resolveFilePath(file);
+      if (/^https?:\/\//i.test(rel)) return rel;
+      try {
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          return new URL(rel, window.location.href).href;
+        }
+      } catch (e) {}
+      return rel;
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg || "已复制到剪贴板"),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg || "已复制到剪贴板");
+      } catch (e) {
+        showToast("复制失败，请手动选中复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
+      const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+      const val = bytes / Math.pow(1024, i);
+      return (i === 0 ? val : val.toFixed(1)) + " " + units[i];
+    }
+
+    function channelLabel(ch) {
+      return ch === "beta" ? "测试版" : "正式版";
+    }
+
+    function channelClass(ch) {
+      return ch === "beta" ? "tag-beta" : "tag-stable";
+    }
+
+    function renderAppMeta() {
+      const app = state.data.app || {};
+      const versions = state.data.versions || [];
+      const latest = versions[0];
+
+      document.title = (app.name || "App") + " — iOS 纯静态版本发布页";
+      document.getElementById("headerAppName").textContent = app.name || "MyApp";
+      document.getElementById("headerLatestBadge").textContent = latest ? "v" + latest.version : "无版本";
+      document.getElementById("appName").textContent = app.name || "MyApp";
+      document.getElementById("appDescription").textContent = app.description || "";
+      document.getElementById("appBundleId").textContent = app.bundleId || "com.example.app";
+      document.getElementById("appPlatform").textContent = app.platform || "iOS";
+      document.getElementById("appFilesDir").textContent = "目录: " + (app.filesDir || "files/");
+      document.getElementById("appVersionCount").textContent = "共 " + versions.length + " 个版本";
+      document.getElementById("footerRepoHint").textContent = "文件目录：" + (app.filesDir || "files/");
+
+      const repoLink = document.getElementById("githubRepoLink");
+      if (app.githubUrl) {
+        repoLink.href = app.githubUrl;
+        repoLink.style.display = "inline-flex";
+      } else {
+        repoLink.style.display = "none";
+      }
+    }
+
+    function renderLatest() {
+      const container = document.getElementById("latestReleaseContainer");
+      const latest = (state.data.versions || [])[0];
+      if (!latest) {
+        container.innerHTML = '<div class="empty-state">暂无发布版本，点击右上角「版本配置生成器」添加第一个版本。</div>';
+        return;
+      }
+
+      const filePath = resolveFilePath(latest.file);
+      const changelogHtml = (latest.changelog || [])
+        .map(item => "<li>" + escapeHtml(item) + "</li>")
+        .join("");
+
+      const shaBlock = latest.sha256 ? `
+        <div class="hash-bar">
+          <div class="hash-text"><span class="hash-label">SHA256</span>${escapeHtml(latest.sha256)}</div>
+          <button class="btn btn-sm" type="button" data-copy-sha="${escapeHtml(latest.sha256)}">复制校验值</button>
+        </div>` : "";
+
+      const downloadAttrs = PREVIEW_MODE
+        ? `href="#download" data-preview-file="${escapeHtml(filePath)}"`
+        : `href="${escapeHtml(filePath)}" download`;
+
+      container.innerHTML = `
+        <div class="latest-top">
+          <div class="version-heading">
+            <span class="version-num">v${escapeHtml(latest.version)}</span>
+            <span class="tag tag-latest">最新</span>
+            <span class="tag ${channelClass(latest.channel)}">${channelLabel(latest.channel)}</span>
+          </div>
+          <div class="latest-info">
+            ${latest.build ? `<span>Build ${escapeHtml(latest.build)}</span>` : ""}
+            <span>${escapeHtml(latest.date || "")}</span>
+            ${latest.size ? `<span>${escapeHtml(latest.size)}</span>` : ""}
+            ${latest.minIOS ? `<span>iOS ${escapeHtml(latest.minIOS)}+</span>` : ""}
+          </div>
+        </div>
+
+        <div>
+          <p class="latest-title">${escapeHtml(latest.title || "版本更新")}</p>
+          ${changelogHtml ? `<ul class="changelog-list">${changelogHtml}</ul>` : ""}
+        </div>
+
+        <div class="latest-actions">
+          <a class="btn btn-primary" ${downloadAttrs}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 20h14"></path>
+            </svg>
+            下载最新版本 (${escapeHtml(latest.size || "IPA")})
+          </a>
+          <button class="btn" type="button" data-copy-url="${escapeHtml(latest.file)}">复制下载链接</button>
+          <span class="pill pill-mono">${escapeHtml(filePath)}</span>
+        </div>
+        ${shaBlock}
+      `;
+    }
+
+    function renderList() {
+      const listEl = document.getElementById("versionList");
+      const q = state.query.trim().toLowerCase();
+      const filter = state.filter;
+
+      const filtered = (state.data.versions || []).filter(v => {
+        if (filter !== "all" && v.channel !== filter) return false;
+        if (!q) return true;
+        const haystack = [
+          v.version,
+          v.build,
+          v.title,
+          v.file,
+          v.date,
+          ...(v.changelog || [])
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">没有找到匹配的版本，试试切换筛选条件或关键词。</div>';
+        return;
+      }
+
+      const latestVersion = (state.data.versions[0] || {}).version;
+
+      listEl.innerHTML = filtered.map(v => {
+        const filePath = resolveFilePath(v.file);
+        const isLatest = v.version === latestVersion && v.build === (state.data.versions[0] || {}).build;
+        const changelogHtml = (v.changelog || [])
+          .map(item => "<li>" + escapeHtml(item) + "</li>")
+          .join("");
+
+        const downloadAttrs = PREVIEW_MODE
+          ? `href="#download" data-preview-file="${escapeHtml(filePath)}"`
+          : `href="${escapeHtml(filePath)}" download`;
+
+        return `
+          <article class="version-card">
+            <div class="vc-top">
+              <div>
+                <div class="version-heading">
+                  <strong style="font-size:16px;">v${escapeHtml(v.version)}</strong>
+                  ${isLatest ? '<span class="tag tag-latest">最新</span>' : ""}
+                  <span class="tag ${channelClass(v.channel)}">${channelLabel(v.channel)}</span>
+                </div>
+                <div class="vc-meta">
+                  <span>${escapeHtml(v.date || "")}</span>
+                  ${v.build ? `<span>Build ${escapeHtml(v.build)}</span>` : ""}
+                  ${v.size ? `<span>${escapeHtml(v.size)}</span>` : ""}
+                  ${v.minIOS ? `<span>iOS ${escapeHtml(v.minIOS)}+</span>` : ""}
+                  <span class="pill-mono">${escapeHtml(filePath)}</span>
+                </div>
+              </div>
+              <div class="vc-actions">
+                <button class="btn btn-sm" type="button" data-copy-url="${escapeHtml(v.file)}">复制链接</button>
+                <a class="btn btn-primary btn-sm" ${downloadAttrs}>下载</a>
+              </div>
+            </div>
+            ${v.title ? `<div style="font-size:14px;font-weight:600;">${escapeHtml(v.title)}</div>` : ""}
+            ${changelogHtml ? `<ul class="changelog-list">${changelogHtml}</ul>` : ""}
+            ${v.sha256 ? `
+              <div class="hash-bar">
+                <div class="hash-text"><span class="hash-label">SHA256</span>${escapeHtml(v.sha256)}</div>
+                <button class="btn btn-sm" type="button" data-copy-sha="${escapeHtml(v.sha256)}">复制</button>
+              </div>` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderAppMeta();
+      renderLatest();
+      renderList();
+    }
+
+    /* Delegated actions */
+    document.addEventListener("click", (e) => {
+      const shaBtn = e.target.closest("[data-copy-sha]");
+      if (shaBtn) {
+        copyText(shaBtn.getAttribute("data-copy-sha"), "已复制 SHA256 校验值");
+        return;
+      }
+
+      const urlBtn = e.target.closest("[data-copy-url]");
+      if (urlBtn) {
+        const url = resolveAbsoluteUrl(urlBtn.getAttribute("data-copy-url"));
+        copyText(url, "已复制下载链接：" + url);
+        return;
+      }
+
+      const previewLink = e.target.closest("[data-preview-file]");
+      if (previewLink) {
+        e.preventDefault();
+        const fp = previewLink.getAttribute("data-preview-file");
+        showToast("预览模式：部署到 GitHub 后将下载 " + fp);
+      }
+    });
+
+    /* Search & Filter */
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderList();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.getAttribute("data-filter");
+        renderList();
+      });
+    });
+
+    /* Info Tabs */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + target).classList.add("active");
+      });
+    });
+
+    /* Theme Toggle */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      document.getElementById("themeIconSun").style.display = isDark ? "none" : "block";
+      document.getElementById("themeIconMoon").style.display = isDark ? "block" : "none";
+      try { localStorage.setItem("ipa_hub_theme", theme); } catch (e) {}
+    }
+
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem("ipa_hub_theme"); } catch (e) {}
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      }
+    })();
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    /* Modal & JSON Generator */
+    const modal = document.getElementById("generatorModal");
+    const fields = {
+      version: document.getElementById("fVersion"),
+      build: document.getElementById("fBuild"),
+      date: document.getElementById("fDate"),
+      channel: document.getElementById("fChannel"),
+      title: document.getElementById("fTitle"),
+      file: document.getElementById("fFile"),
+      size: document.getElementById("fSize"),
+      minIOS: document.getElementById("fMinIOS"),
+      sha256: document.getElementById("fSha256"),
+      changelog: document.getElementById("fChangelog")
+    };
+
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function buildEntryObject() {
+      const lines = fields.changelog.value
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      return {
+        version: fields.version.value.trim() || "1.3.0",
+        build: fields.build.value.trim() || "130",
+        date: fields.date.value || getTodayStr(),
+        channel: fields.channel.value || "stable",
+        title: fields.title.value.trim() || "常规更新与问题修复",
+        file: fields.file.value.trim() || "MyApp-v1.3.0.ipa",
+        size: fields.size.value.trim() || "",
+        minIOS: fields.minIOS.value.trim() || "15.0",
+        sha256: fields.sha256.value.trim() || "",
+        changelog: lines.length ? lines : ["修复已知问题，提升稳定性"]
+      };
+    }
+
+    function updateJsonPreview() {
+      const entry = buildEntryObject();
+      document.getElementById("jsonPreview").textContent = JSON.stringify(entry, null, 2);
+    }
+
+    Object.values(fields).forEach(el => {
+      el.addEventListener("input", updateJsonPreview);
+      el.addEventListener("change", updateJsonPreview);
+    });
+
+    function openGenerator() {
+      if (!fields.date.value) fields.date.value = getTodayStr();
+      updateJsonPreview();
+      modal.classList.add("open");
+    }
+
+    function closeGenerator() {
+      modal.classList.remove("open");
+    }
+
+    document.getElementById("openGeneratorBtn").addEventListener("click", openGenerator);
+    document.getElementById("closeGeneratorBtn").addEventListener("click", closeGenerator);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeGenerator();
+    });
+
+    /* Local file hash calculation */
+    const dropzone = document.getElementById("fileDropzone");
+    const fileInput = document.getElementById("ipaFileInput");
+    const hashStatus = document.getElementById("hashStatusText");
+
+    async function handleLocalFile(file) {
+      if (!file) return;
+      fields.file.value = file.name;
+      fields.size.value = formatBytes(file.size);
+
+      const verMatch = file.name.match(/(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)/);
+      if (verMatch && !fields.version.value) {
+        fields.version.value = verMatch[1];
+      }
+
+      if (file.size > 100 * 1024 * 1024) {
+        hashStatus.textContent = "已读取文件（超过 100 MB，请注意 GitHub 普通仓库单文件限制）— 正在计算 SHA-256...";
+      } else {
+        hashStatus.textContent = "已读取文件，正在本地计算 SHA-256...";
+      }
+      updateJsonPreview();
+
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await file.arrayBuffer();
+          const digest = await window.crypto.subtle.digest("SHA-256", buf);
+          const hex = Array.from(new Uint8Array(digest))
+            .map(b => b.toString(16).padStart(2, "0"))
+            .join("");
+          fields.sha256.value = hex;
+          hashStatus.textContent = "已自动填入文件名、大小与 SHA-256 ✓";
+        } else {
+          hashStatus.textContent = "当前环境不支持 Web Crypto，请手动填写 SHA-256";
+        }
+      } catch (err) {
+        hashStatus.textContent = "SHA-256 计算失败，请手动填写";
+      }
+      updateJsonPreview();
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => handleLocalFile(e.target.files[0]));
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer && e.dataTransfer.files[0]) {
+        handleLocalFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      copyText(document.getElementById("jsonPreview").textContent, "已复制新版本 JSON 片段");
+    });
+
+    document.getElementById("addToPreviewBtn").addEventListener("click", () => {
+      const entry = buildEntryObject();
+      state.data.versions.unshift(entry);
+      renderAll();
+      closeGenerator();
+      showToast("已添加 v" + entry.version + " 到当前页预览（记得同步更新 GitHub 中的 versions.json）");
+    });
+
+    document.getElementById("downloadManifestBtn").addEventListener("click", () => {
+      const entry = buildEntryObject();
+      const nextData = {
+        app: state.data.app,
+        versions: [entry, ...state.data.versions]
+      };
+      const blob = new Blob([JSON.stringify(nextData, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "versions.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("已下载包含新版本的 versions.json");
+    });
+
+    /* Load versions.json in GitHub Pages mode, or use inline fallback */
+    async function init() {
+      if (!PREVIEW_MODE && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+        try {
+          const res = await fetch("./versions.json?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) {
+            const loaded = await res.json();
+            if (loaded && Array.isArray(loaded.versions)) {
+              state.data = loaded;
+            }
+          }
+        } catch (err) {
+          showToast("未能读取 versions.json，已使用内置默认数据");
+        }
+      }
+      renderAll();
+    }
+
+    init();
+  </script>
+</body>
+</html>
