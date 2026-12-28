@@ -279,11 +279,16 @@
       color: var(--text-secondary);
       border: 1px solid var(--border);
       font-weight: 500;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .pill-mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 11.5px;
+      word-break: break-all;
+      overflow-wrap: anywhere;
     }
 
     .latest-box {
@@ -294,6 +299,8 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      overflow: hidden;
+      min-width: 0;
     }
 
     .latest-top {
@@ -1214,7 +1221,9 @@
       document.getElementById("appDescription").textContent = app.description || "";
       document.getElementById("appBundleId").textContent = app.bundleId || "com.example.app";
       document.getElementById("appPlatform").textContent = app.platform || "iOS";
-      document.getElementById("appFilesDir").textContent = "目录: " + (app.filesDir || "files/");
+      const rawDir = app.filesDir || "files/";
+      const displayDir = rawDir.includes("/files/") ? "files/" : rawDir;
+      document.getElementById("appFilesDir").textContent = "目录: " + displayDir;
       document.getElementById("appVersionCount").textContent = "共 " + versions.length + " 个版本";
       document.getElementById("footerRepoHint").textContent = "文件目录：" + (app.filesDir || "files/");
 
@@ -1280,7 +1289,7 @@
             下载最新版本 (${escapeHtml(latest.size || "IPA")})
           </a>
           <button class="btn" type="button" data-copy-url="${escapeHtml(latest.file)}">复制下载链接</button>
-          <span class="pill pill-mono">${escapeHtml(filePath)}</span>
+          <span class="pill pill-mono" title="${escapeHtml(filePath)}">${escapeHtml(latest.file || filePath)}</span>
         </div>
         ${shaBlock}
       `;
@@ -1337,7 +1346,7 @@
                   ${v.build ? `<span>Build ${escapeHtml(v.build)}</span>` : ""}
                   ${v.size ? `<span>${escapeHtml(v.size)}</span>` : ""}
                   ${v.minIOS ? `<span>iOS ${escapeHtml(v.minIOS)}+</span>` : ""}
-                  <span class="pill-mono">${escapeHtml(filePath)}</span>
+                  <span class="pill-mono" title="${escapeHtml(filePath)}">${escapeHtml(v.file || filePath)}</span>
                 </div>
               </div>
               <div class="vc-actions">
