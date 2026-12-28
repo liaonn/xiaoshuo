@@ -1,18 +1,31 @@
 {
    "app": {
     "name": "墨客书虫",
-    "filesDir": "https://raw.githubusercontent.com/liaonn/xiaoshuo/main/files/"
+    "filesDir": "https://github.com/liaonn/xiaoshuo/raw/main/files/"
   },
   "versions": [
   
   
   
-  
+      {
+      "version": "1.0.4b8",
+      "build": "140",
+      "date": "2026-12-28",
+      "channel": "beta",
+      "title": "测试版",
+      "file": "MokeShuchong-1.0.4b8.ipa",
+      "size": "5.49 MB",
+      "minIOS": "15.0",
+      "sha256": "907e50fe26a7cc49b46b556801184f6d9da2374ea05c0da3e7525f2e7a1fa9c6",
+      "changelog": [
+        "1.0.4的测试版，改了一些布局，加了一些功能，修复了一些问题"
+      ]
+    },
   
   
       {
       "version": "1.0.3",
-      "build": "125",
+      "build": "130",
       "date": "2026-12-28",
       "channel": "stable",
       "title": "正式版",
