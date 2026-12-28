@@ -204,7 +204,7 @@
 
     /* Main layout */
     main {
-      padding: 28px 0 56px;
+      padding: 22px 0 52px;
       display: flex;
       flex-direction: column;
       gap: 28px;
@@ -842,27 +842,9 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12"></path>
-            <path d="m7 10 5 5 5-5"></path>
-            <path d="M5 20h14"></path>
-          </svg>
-        </div>
-        <span class="brand-name" id="headerAppName">MyApp</span>
-        <span class="brand-badge" id="headerLatestBadge">v1.2.0</span>
-      </div>
+      <div style="flex:1;"></div>
 
       <div class="topbar-actions">
-        <button class="btn btn-sm" id="openGeneratorBtn" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14"></path>
-            <path d="M5 12h14"></path>
-          </svg>
-          <span class="hide-xs">版本配置生成器</span>
-          <span class="show-xs">新增版本</span>
-        </button>
         <button class="btn btn-icon" id="themeToggleBtn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
           <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -877,38 +859,6 @@
   </header>
 
   <main class="container">
-    <!-- Hero / Latest Release -->
-    <section class="hero-card" aria-label="应用信息与最新版本">
-      <div class="hero-header">
-        <div class="app-meta">
-          <div class="app-icon-lg" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-          </div>
-          <div>
-            <h1 class="app-title" id="appName">MyApp</h1>
-            <p class="app-subtitle" id="appDescription">使用 GitHub 仓库直接托管源码与 IPA 安装包，新增版本只需把文件放入 files 文件夹并更新 versions.json。</p>
-            <div class="meta-pills">
-              <span class="pill pill-mono" id="appBundleId">com.example.myapp</span>
-              <span class="pill" id="appPlatform">iOS 15.0+</span>
-              <span class="pill" id="appFilesDir">目录: files/</span>
-              <span class="pill" id="appVersionCount">共 3 个版本</span>
-            </div>
-          </div>
-        </div>
-        <a class="btn btn-sm" id="githubRepoLink" href="https://github.com/your-username/your-repo" target="_blank" rel="noopener noreferrer">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .3.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-          </svg>
-          GitHub 仓库
-        </a>
-      </div>
-
-      <div class="latest-box" id="latestReleaseContainer"></div>
-    </section>
 
     <!-- Release History -->
     <section aria-label="历史版本列表">
@@ -933,32 +883,10 @@
       <div class="version-list" id="versionList"></div>
     </section>
 
-    <!-- Guide Tabs -->
-    <section class="info-card" aria-label="安装与更新说明">
-      <div class="tabs-bar" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="update">如何新增版本</button>
-        <button class="tab-btn" type="button" data-tab="install">iOS 安装与校验说明</button>
-      </div>
-      <div class="tab-panel active" id="tab-update">
-        <div class="steps-grid">
-          <div class="step-box">
-            <h4>1. 把文件放进 files/</h4>
-            <p>将新版本安装包（例如 <code class="inline">MyApp-v1.3.0.ipa</code>）直接放到仓库源码的 <code class="inline">files/</code> 文件夹并提交。</p>
-          </div>
-          <div class="step-box">
-            <h4>2. 更新 versions.json</h4>
-            <p>点击右上角 <strong>「版本配置生成器」</strong>，拖入本地 <code class="inline">.ipa</code> 自动计算大小与 SHA256，复制 JSON 插入 <code class="inline">versions.json</code> 数组顶部即可。</p>
-          </div>
-          <div class="step-box">
-            <h4>3. 等待 GitHub Pages 刷新</h4>
-            <p>推送到 <code class="inline">main</code> 分支后约 1~2 分钟生效。页面会自动读取最新 <code class="inline">versions.json</code> 并将第一条设为最新版本。</p>
-          </div>
-        </div>
-        <div class="callout-warn">
-          <strong>提示：</strong>GitHub 普通仓库单文件超过 <strong>50 MB</strong> 会提示警告，超过 <strong>100 MB</strong> 会拒绝推送。大包可上传到 GitHub Releases（单文件最高 2 GB），然后直接把完整 <code class="inline">https://</code> 链接填进 <code class="inline">file</code> 字段。
-        </div>
-      </div>
-      <div class="tab-panel" id="tab-install">
+    <!-- Install Guide -->
+    <section class="info-card" aria-label="iOS 安装与校验说明">
+      <div class="tab-panel active" style="display:block;">
+        <h2 class="section-title" style="margin-bottom: 14px;">iOS 安装与校验说明</h2>
         <div class="steps-grid">
           <div class="step-box">
             <h4>TrollStore / 巨魔商店</h4>
@@ -978,82 +906,8 @@
   </main>
 
   <footer class="container">
-    纯静态托管于 GitHub Pages · 零构建零外部依赖 · <span id="footerRepoHint">文件目录：files/</span>
+    <span id="footerRepoHint">文件目录：files/</span>
   </footer>
-
-  <!-- Version Config Generator Modal -->
-  <div class="modal-backdrop" id="generatorModal" role="dialog" aria-modal="true" aria-labelledby="generatorModalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title" id="generatorModalTitle">版本配置生成器（更新 versions.json）</h3>
-        <button class="btn btn-icon btn-sm" id="closeGeneratorBtn" type="button" aria-label="关闭弹窗">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="dropzone" id="fileDropzone">
-          <input type="file" id="ipaFileInput" accept=".ipa,.zip,.apk,.dmg" style="display:none;" />
-          <p><strong>点击或拖入本地安装包（.ipa）</strong></p>
-          <small id="hashStatusText">自动读取文件名、准确大小并在浏览器本地计算 SHA-256（不会上传文件）</small>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="fVersion">版本号 *</label>
-            <input id="fVersion" type="text" placeholder="例如 1.3.0" />
-          </div>
-          <div class="field">
-            <label for="fBuild">Build 号</label>
-            <input id="fBuild" type="text" placeholder="例如 130" />
-          </div>
-          <div class="field">
-            <label for="fDate">发布日期</label>
-            <input id="fDate" type="date" />
-          </div>
-          <div class="field">
-            <label for="fChannel">发布通道</label>
-            <select id="fChannel">
-              <option value="stable">正式版 (stable)</option>
-              <option value="beta">测试版 (beta)</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="fTitle">版本简要标题 *</label>
-            <input id="fTitle" type="text" placeholder="例如 优化稳定性并修复若干问题" />
-          </div>
-          <div class="field">
-            <label for="fFile">文件名或完整 https:// 链接 *</label>
-            <input id="fFile" type="text" placeholder="例如 MyApp-v1.3.0.ipa" />
-          </div>
-          <div class="field">
-            <label for="fSize">文件大小</label>
-            <input id="fSize" type="text" placeholder="例如 19.2 MB" />
-          </div>
-          <div class="field">
-            <label for="fMinIOS">最低系统要求</label>
-            <input id="fMinIOS" type="text" value="15.0" placeholder="例如 15.0" />
-          </div>
-          <div class="field">
-            <label for="fSha256">SHA-256 校验值</label>
-            <input id="fSha256" type="text" placeholder="拖入文件自动计算，或手动粘贴" />
-          </div>
-          <div class="field full">
-            <label for="fChangelog">更新说明（每行一条）</label>
-            <textarea id="fChangelog" rows="3" placeholder="新增功能 A&#10;修复问题 B&#10;优化启动速度"></textarea>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>生成的 JSON 片段（插入 versions.json 的 versions 数组顶部）</label>
-          <pre class="json-preview" id="jsonPreview"></pre>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-sm" id="addToPreviewBtn" type="button">添加到当前页预览</button>
-        <button class="btn btn-sm" id="copyJsonBtn" type="button">复制 JSON 片段</button>
-        <button class="btn btn-primary btn-sm" id="downloadManifestBtn" type="button">下载完整 versions.json</button>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1211,89 +1065,16 @@
 
     function renderAppMeta() {
       const app = state.data.app || {};
-      const versions = state.data.versions || [];
-      const latest = versions[0];
-
-      document.title = (app.name || "App") + " — iOS 纯静态版本发布页";
-      document.getElementById("headerAppName").textContent = app.name || "MyApp";
-      document.getElementById("headerLatestBadge").textContent = latest ? "v" + latest.version : "无版本";
-      document.getElementById("appName").textContent = app.name || "MyApp";
-      document.getElementById("appDescription").textContent = app.description || "";
-      document.getElementById("appBundleId").textContent = app.bundleId || "com.example.app";
-      document.getElementById("appPlatform").textContent = app.platform || "iOS";
-      const rawDir = app.filesDir || "files/";
-      const displayDir = rawDir.includes("/files/") ? "files/" : rawDir;
-      document.getElementById("appFilesDir").textContent = "目录: " + displayDir;
-      document.getElementById("appVersionCount").textContent = "共 " + versions.length + " 个版本";
-      document.getElementById("footerRepoHint").textContent = "文件目录：" + (app.filesDir || "files/");
-
-      const repoLink = document.getElementById("githubRepoLink");
-      if (app.githubUrl) {
-        repoLink.href = app.githubUrl;
-        repoLink.style.display = "inline-flex";
-      } else {
-        repoLink.style.display = "none";
+      document.title = (app.name || "App") + " — 版本发布";
+      const footerHint = document.getElementById("footerRepoHint");
+      if (footerHint) {
+        const rawDir = app.filesDir || "files/";
+        const displayDir = rawDir.includes("/files/") ? "files/" : rawDir;
+        footerHint.textContent = "文件目录：" + displayDir;
       }
     }
 
-    function renderLatest() {
-      const container = document.getElementById("latestReleaseContainer");
-      const latest = (state.data.versions || [])[0];
-      if (!latest) {
-        container.innerHTML = '<div class="empty-state">暂无发布版本，点击右上角「版本配置生成器」添加第一个版本。</div>';
-        return;
-      }
-
-      const filePath = resolveFilePath(latest.file);
-      const changelogHtml = (latest.changelog || [])
-        .map(item => "<li>" + escapeHtml(item) + "</li>")
-        .join("");
-
-      const shaBlock = latest.sha256 ? `
-        <div class="hash-bar">
-          <div class="hash-text"><span class="hash-label">SHA256</span>${escapeHtml(latest.sha256)}</div>
-          <button class="btn btn-sm" type="button" data-copy-sha="${escapeHtml(latest.sha256)}">复制校验值</button>
-        </div>` : "";
-
-      const downloadAttrs = PREVIEW_MODE
-        ? `href="#download" data-preview-file="${escapeHtml(filePath)}"`
-        : `href="${escapeHtml(filePath)}" download`;
-
-      container.innerHTML = `
-        <div class="latest-top">
-          <div class="version-heading">
-            <span class="version-num">v${escapeHtml(latest.version)}</span>
-            <span class="tag tag-latest">最新</span>
-            <span class="tag ${channelClass(latest.channel)}">${channelLabel(latest.channel)}</span>
-          </div>
-          <div class="latest-info">
-            ${latest.build ? `<span>Build ${escapeHtml(latest.build)}</span>` : ""}
-            <span>${escapeHtml(latest.date || "")}</span>
-            ${latest.size ? `<span>${escapeHtml(latest.size)}</span>` : ""}
-            ${latest.minIOS ? `<span>iOS ${escapeHtml(latest.minIOS)}+</span>` : ""}
-          </div>
-        </div>
-
-        <div>
-          <p class="latest-title">${escapeHtml(latest.title || "版本更新")}</p>
-          ${changelogHtml ? `<ul class="changelog-list">${changelogHtml}</ul>` : ""}
-        </div>
-
-        <div class="latest-actions">
-          <a class="btn btn-primary" ${downloadAttrs}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v12"></path>
-              <path d="m7 10 5 5 5-5"></path>
-              <path d="M5 20h14"></path>
-            </svg>
-            下载最新版本 (${escapeHtml(latest.size || "IPA")})
-          </a>
-          <button class="btn" type="button" data-copy-url="${escapeHtml(latest.file)}">复制下载链接</button>
-          <span class="pill pill-mono" title="${escapeHtml(filePath)}">${escapeHtml(latest.file || filePath)}</span>
-        </div>
-        ${shaBlock}
-      `;
-    }
+    function renderLatest() {}
 
     function renderList() {
       const listEl = document.getElementById("versionList");
@@ -1409,18 +1190,6 @@
         renderList();
       });
     });
-
-    /* Info Tabs */
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + target).classList.add("active");
-      });
-    });
-
     /* Theme Toggle */
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
@@ -1444,161 +1213,6 @@
       const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       applyTheme(current === "dark" ? "light" : "dark");
     });
-
-    /* Modal & JSON Generator */
-    const modal = document.getElementById("generatorModal");
-    const fields = {
-      version: document.getElementById("fVersion"),
-      build: document.getElementById("fBuild"),
-      date: document.getElementById("fDate"),
-      channel: document.getElementById("fChannel"),
-      title: document.getElementById("fTitle"),
-      file: document.getElementById("fFile"),
-      size: document.getElementById("fSize"),
-      minIOS: document.getElementById("fMinIOS"),
-      sha256: document.getElementById("fSha256"),
-      changelog: document.getElementById("fChangelog")
-    };
-
-    function getTodayStr() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return y + "-" + m + "-" + day;
-    }
-
-    function buildEntryObject() {
-      const lines = fields.changelog.value
-        .split(/\r?\n/)
-        .map(s => s.trim())
-        .filter(Boolean);
-
-      return {
-        version: fields.version.value.trim() || "1.3.0",
-        build: fields.build.value.trim() || "130",
-        date: fields.date.value || getTodayStr(),
-        channel: fields.channel.value || "stable",
-        title: fields.title.value.trim() || "常规更新与问题修复",
-        file: fields.file.value.trim() || "MyApp-v1.3.0.ipa",
-        size: fields.size.value.trim() || "",
-        minIOS: fields.minIOS.value.trim() || "15.0",
-        sha256: fields.sha256.value.trim() || "",
-        changelog: lines.length ? lines : ["修复已知问题，提升稳定性"]
-      };
-    }
-
-    function updateJsonPreview() {
-      const entry = buildEntryObject();
-      document.getElementById("jsonPreview").textContent = JSON.stringify(entry, null, 2);
-    }
-
-    Object.values(fields).forEach(el => {
-      el.addEventListener("input", updateJsonPreview);
-      el.addEventListener("change", updateJsonPreview);
-    });
-
-    function openGenerator() {
-      if (!fields.date.value) fields.date.value = getTodayStr();
-      updateJsonPreview();
-      modal.classList.add("open");
-    }
-
-    function closeGenerator() {
-      modal.classList.remove("open");
-    }
-
-    document.getElementById("openGeneratorBtn").addEventListener("click", openGenerator);
-    document.getElementById("closeGeneratorBtn").addEventListener("click", closeGenerator);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeGenerator();
-    });
-
-    /* Local file hash calculation */
-    const dropzone = document.getElementById("fileDropzone");
-    const fileInput = document.getElementById("ipaFileInput");
-    const hashStatus = document.getElementById("hashStatusText");
-
-    async function handleLocalFile(file) {
-      if (!file) return;
-      fields.file.value = file.name;
-      fields.size.value = formatBytes(file.size);
-
-      const verMatch = file.name.match(/(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)/);
-      if (verMatch && !fields.version.value) {
-        fields.version.value = verMatch[1];
-      }
-
-      if (file.size > 100 * 1024 * 1024) {
-        hashStatus.textContent = "已读取文件（超过 100 MB，请注意 GitHub 普通仓库单文件限制）— 正在计算 SHA-256...";
-      } else {
-        hashStatus.textContent = "已读取文件，正在本地计算 SHA-256...";
-      }
-      updateJsonPreview();
-
-      try {
-        if (window.crypto && window.crypto.subtle) {
-          const buf = await file.arrayBuffer();
-          const digest = await window.crypto.subtle.digest("SHA-256", buf);
-          const hex = Array.from(new Uint8Array(digest))
-            .map(b => b.toString(16).padStart(2, "0"))
-            .join("");
-          fields.sha256.value = hex;
-          hashStatus.textContent = "已自动填入文件名、大小与 SHA-256 ✓";
-        } else {
-          hashStatus.textContent = "当前环境不支持 Web Crypto，请手动填写 SHA-256";
-        }
-      } catch (err) {
-        hashStatus.textContent = "SHA-256 计算失败，请手动填写";
-      }
-      updateJsonPreview();
-    }
-
-    dropzone.addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", (e) => handleLocalFile(e.target.files[0]));
-    dropzone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropzone.classList.add("dragover");
-    });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-    dropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dropzone.classList.remove("dragover");
-      if (e.dataTransfer && e.dataTransfer.files[0]) {
-        handleLocalFile(e.dataTransfer.files[0]);
-      }
-    });
-
-    document.getElementById("copyJsonBtn").addEventListener("click", () => {
-      copyText(document.getElementById("jsonPreview").textContent, "已复制新版本 JSON 片段");
-    });
-
-    document.getElementById("addToPreviewBtn").addEventListener("click", () => {
-      const entry = buildEntryObject();
-      state.data.versions.unshift(entry);
-      renderAll();
-      closeGenerator();
-      showToast("已添加 v" + entry.version + " 到当前页预览（记得同步更新 GitHub 中的 versions.json）");
-    });
-
-    document.getElementById("downloadManifestBtn").addEventListener("click", () => {
-      const entry = buildEntryObject();
-      const nextData = {
-        app: state.data.app,
-        versions: [entry, ...state.data.versions]
-      };
-      const blob = new Blob([JSON.stringify(nextData, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "versions.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("已下载包含新版本的 versions.json");
-    });
-
     /* Load versions.json in GitHub Pages mode, or use inline fallback */
     async function init() {
       if (!PREVIEW_MODE && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
