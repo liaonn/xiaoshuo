@@ -9,6 +9,23 @@
   
   
   
+  
+      {
+      "version": "1.0.5b23",
+      "build": "38",
+      "date": "2026-12-29",
+      "channel": "beta",
+      "title": "测试版",
+      "file": "MokeShuchong-1.0.5b23.ipa",
+      "size": "5.7 MB",
+      "minIOS": "16.0",
+      "sha256": "927a8a621874782470702a1dc650dd321f61d89d9248c0794c6dd4de9d229ea3",
+      "changelog": [
+        "修复版"
+      ]
+    },
+  
+  
       {
       "version": "1.0.5b17",
       "build": "30",
