@@ -8,6 +8,23 @@
   
   
   
+  
+      {
+      "version": "1.0.5b17",
+      "build": "30",
+      "date": "2026-12-29",
+      "channel": "beta",
+      "title": "测试版",
+      "file": "MokeShuchong-1.0.5b17.ipa",
+      "size": "5.67 MB",
+      "minIOS": "16.0",
+      "sha256": "fac86a65f1b867abd2ccaca8deda5234ba19422023094b3bd0cf5f90b9b65f81",
+      "changelog": [
+        "优化本地书籍导入体验"
+      ]
+    },
+  
+  
       {
       "version": "1.0.5b9",
       "build": "22",
