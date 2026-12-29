@@ -8,6 +8,21 @@
   
   
   
+      {
+      "version": "1.0.5b9",
+      "build": "22",
+      "date": "2026-12-29",
+      "channel": "beta",
+      "title": "测试版",
+      "file": "MokeShuchong-1.0.5b9.ipa",
+      "size": "5.62 MB",
+      "minIOS": "16.0",
+      "sha256": "4d774a070575f8ecf7ac5d043f476b8a8d43200d835cf3acdfd55ec8d1f05dec",
+      "changelog": [
+        "隔离开网络书架和本地书架的联网功能，增加了亮屏时间设置等一些不太实用的功能"
+      ]
+    },
+    
    
       {
       "version": "1.0.5b7",
@@ -16,7 +31,7 @@
       "channel": "beta",
       "title": "测试版",
       "file": "MokeShuchong-1.0.5b7.ipa",
-      "size": "5.59 MB",
+      "size": "5.58 MB",
       "minIOS": "16.0",
       "sha256": "427da09631657bfc3044317d07059a5e229306bf2fd629bdd391ec75a5d71a48",
       "changelog": [
