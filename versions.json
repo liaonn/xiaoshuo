@@ -12,6 +12,23 @@
   
   
   
+  
+      {
+      "version": "1.0.7b3",
+      "build": "72",
+      "date": "2027-1-1",
+      "channel": "beta",
+      "title": "测试版",
+      "file": "MokeShuchong-1.0.7b3.ipa",
+      "size": "6.0.2 MB",
+      "minIOS": "16.0",
+      "sha256": "336a584e3d46f65bac0309ad30c0e3de219a37dd9fe5ed03bfd68f509c70cf60",
+      "changelog": [
+        "测试版"
+      ]
+    },
+  
+  
       {
       "version": "1.0.6",
       "build": "69",
